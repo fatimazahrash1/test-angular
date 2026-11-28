@@ -1,6 +1,7 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
 import { Produit } from '../models/produit.model';
 import { ProduitCard } from '../produit-card/produit-card';
+import { PanierService } from '../services/panier';
 
 @Component({
   selector: 'app-catalogue',
@@ -10,6 +11,8 @@ import { ProduitCard } from '../produit-card/produit-card';
   styleUrl: './catalogue.css',
 })
 export class Catalogue {
+  panierService = inject(PanierService);
+
   produits = signal<Produit[]>([
     { id: 1, nom: 'Casque audio', prix: 299 },
     { id: 2, nom: 'Souris sans fil', prix: 120 },
@@ -17,25 +20,7 @@ export class Catalogue {
     { id: 4, nom: 'Tapis de souris', prix: 60 },
   ]);
 
-  panier = signal<Produit[]>([]);
-
-  nombreArticles = computed(() => this.panier().length);
-  totalPanier = computed(() =>
-    this.panier().reduce((acc, item) => acc + item.prix, 0)
-  );
-
-  // ✅ Mise à jour propre avec update() (nouvelle référence de tableau)
-  ajouterAuPanier(produit: Produit) {
-    this.panier.update((liste) => [...liste, produit]);
-  }
-
-  // ⚠️ Piège : mute le tableau interne sans notifier le signal
-  ajouterAvecPushPiege(produit: Produit) {
-    this.panier().push(produit);
-  }
-
-  // ✅ Remplace la valeur du signal avec set()
-  viderPanier() {
-    this.panier.set([]);
+  onProduitAjoute(produit: Produit) {
+    this.panierService.ajouter(produit);
   }
 }

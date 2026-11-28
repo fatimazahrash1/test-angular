@@ -1,15 +1,18 @@
 <header class="rayon">
   <h2>Catalogue</h2>
-  <p>Panier : {{ nombreArticles() }} article(s) — Total : {{ totalPanier() }} DH</p>
-  <button type="button" (click)="viderPanier()">Vider le panier (set)</button>
+  <p>
+    Somme produits : {{ panierService.sommeProduits() }} —
+    Somme HT : {{ panierService.sommeHt() }} DH —
+    Somme TTC : {{ panierService.sommeTtc() }} DH
+  </p>
+  <button type="button" (click)="panierService.vider()">Vider le panier (set)</button>
 </header>
 
 <section class="grille">
-  <!-- [] = données vers l'enfant ; () = événement venant de l'enfant -->
   @for (p of produits(); track p.id) {
     <app-produit-card
       [produit]="p"
-      (ajoute)="ajouterAuPanier($event)"
+      (ajoute)="onProduitAjoute($event)"
     />
   }
 </section>
@@ -17,20 +20,25 @@
 <hr />
 
 <section class="panier-debug">
-  <h3>Contenu du panier</h3>
+  <h3>Détail du panier</h3>
 
-  @if (panier().length === 0) {
+  @if (panierService.items().length === 0) {
     <p>Le panier est vide.</p>
   } @else {
     <ul>
-      @for (item of panier(); track $index) {
-        <li>{{ item.nom }} — {{ item.prix }} DH</li>
+      @for (ligne of panierService.items(); track ligne.produit.id) {
+        <li>
+          {{ ligne.produit.nom }} × {{ ligne.quantite }}
+          — {{ ligne.produit.prix * ligne.quantite }} DH HT
+          <button type="button" (click)="panierService.retirer(ligne.produit.id)">
+            Retirer
+          </button>
+        </li>
       }
     </ul>
   }
 
-  <!-- Bouton optionnel pour tester directement le piège .push() sur le 1er produit -->
-  <button type="button" (click)="ajouterAvecPushPiege(produits()[0])">
+  <button type="button" (click)="panierService.ajouterPushPiege(produits()[0])">
     Tester .push() piège (1er produit)
   </button>
 </section>

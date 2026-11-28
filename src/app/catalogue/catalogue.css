@@ -1,22 +1,116 @@
 .rayon {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
   gap: 1rem;
+  padding: 1rem 1.25rem;
   margin-bottom: 1.5rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.rayon h2 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.4rem;
+  color: #0f172a;
+}
+
+.rayon p {
+  margin: 0;
+  color: #334155;
+  font-size: 0.95rem;
 }
 
 .grille {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 1rem;
 }
 
 .panier-debug {
-  margin-top: 1rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
 }
 
-button {
+.panier-debug h3 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  color: #0f172a;
+}
+
+.panier-debug ul {
+  padding-left: 1.25rem;
+  margin: 0 0 1rem 0;
+}
+
+.panier-debug li {
+  margin-bottom: 0.5rem;
+  color: #1e293b;
+}
+
+/* Bouton « Vider le panier » */
+.rayon button {
   cursor: pointer;
-  padding: 0.4rem 0.75rem;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background-color: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 2px 5px rgba(220, 38, 38, 0.22);
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.rayon button:hover {
+  background-color: #b91c1c;
+}
+
+.rayon button:active {
+  transform: scale(0.97);
+}
+
+/* Bouton « Retirer » sur chaque ligne */
+.panier-debug li button {
+  margin-left: 0.5rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: 6px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.panier-debug li button:hover {
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+}
+
+/* Bouton « Tester .push() piège » */
+.panier-debug > button {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 8px;
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.panier-debug > button:hover {
+  background-color: #fde68a;
+}
+
+.panier-debug > button:active {
+  transform: scale(0.97);
 }
